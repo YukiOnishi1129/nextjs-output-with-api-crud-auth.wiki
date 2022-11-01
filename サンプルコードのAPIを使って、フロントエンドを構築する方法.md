@@ -41,6 +41,8 @@ APIのurlがhttp://localhost:8080/ なので、そのurlを指定してフロン
 ## API仕様
 
 ### 認証
+※ `accessToken`: 認証したjwtトークン 
+
 |   | メソッド | URI | 権限 | リクエスト | レスポンス |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | ログイン  | POST  | /api/auth/sign_in  | なし  | { email: string, password: string } | { user: User, accessToken: string } |
