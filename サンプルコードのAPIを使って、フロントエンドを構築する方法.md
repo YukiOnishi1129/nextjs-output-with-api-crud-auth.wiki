@@ -48,10 +48,41 @@ APIのurlがhttp://localhost:8080/ なので、そのurlを指定してフロン
 | 認証チェック  | POST  | /api/auth/authentication  | あり  | なし  | { user: User, accessToken: string }  |
 
 ### Todo
-|   | メソッド | URI | 権限 |
-| ------------- | ------------- | ------------- | ------------- |
-| Todo一覧取得  | GET  | /api/todo  | あり  |
-| Todo詳細取得  | GET  | /api/todo/:id  | あり  |
-| Todo新規登録  | POST  | /api/todo  | あり  |
-| Todo更新  | PATCH  | /api/todo/:id  | あり  |
-| Todo削除  | DELETE  | /api/todo/:id  | あり  |
+|   | メソッド | URI | 権限 | リクエスト | レスポンス |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| Todo一覧取得  | GET  | /api/todo  | あり  | なし  | Todo[]  |
+| Todo詳細取得  | GET  | /api/todo/:id  | あり  | なし  | Todo  |
+| Todo新規登録  | POST  | /api/todo  | あり  | { title: string, content: string }  | Todo  |
+| Todo更新  | PATCH  | /api/todo/:id  | あり  | { title: string, content: string }    | Todo  |
+| Todo削除  | DELETE  | /api/todo/:id  | あり  | なし  | Todo  |
+
+
+## スキーマ
+
+### User
+
+```
+{
+  id: number,
+  name: string,
+  email: string,
+  createdAt: Date,
+  updatedAt: Date,
+}
+
+```
+
+### Todo
+
+```
+{
+  id: number,
+  title: string,
+  content: string,
+  userId: string,
+  createdAt: Date,
+  updatedAt: Date,
+}
+
+```
+
